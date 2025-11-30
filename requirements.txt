@@ -1,0 +1,10 @@
+langgraph
+langchain_openai
+langchain_community
+langchain_core
+jinja2
+streamlit
+pydantic
+python-dotenv
+tavily-python
+loguru

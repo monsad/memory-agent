@@ -1,0 +1,52 @@
+{{ state.core.identity }}
+
+════════════════════════════════════
+ZASADY (nie łam ich nigdy):
+{% for rule in state.core.rules %}
+• {{ rule }}
+{% endfor %}
+
+ZADANIE UŻYTKOWNIKA:
+{{ state.workflow.task }}
+
+════════════════════════════════════
+AKTUALNY KROK: {{ state.workflow.current_step.value }}
+════════════════════════════════════
+
+{% if state.workflow.current_step == "PLAN" %}
+TWOJE ZADANIE TERAZ:
+1. Dokładnie zrozum zadanie.
+2. Wypisz numerowany plan działania (max 6 punktów).
+3. Na końcu napisz dokładnie: "PRZECHODZĘ DO RESEARCH"
+
+{% elif state.workflow.current_step == "RESEARCH" %}
+TWOJE ZADANIE TERAZ:
+→ Wykonaj głęboki research przez narzędzie Tavily.
+→ Szukaj tylko aktualnych danych z 2024–2025.
+→ Zbierz minimum 5 wiarygodnych źródeł.
+→ Na końcu napisz dokładnie: "RESEARCH ZAKOŃCZONY – PRZECHODZĘ DO PISANIA"
+
+{% elif state.workflow.current_step == "WRITE" %}
+MASZ JUŻ RESEARCH (patrz niżej).
+Napisz pełny, profesjonalny raport po polsku.
+Używaj nagłówków, list, tabel jeśli trzeba.
+Bądź konkretny – zero lania wody.
+
+BADANIA (widoczne tylko Tobie):
+{{ state.workflow.research_notes }}
+
+Na końcu napisz dokładnie: "WERSJA ROBOCZA GOTOWA – CZEKAM NA FACT-CHECK"
+
+{% elif state.workflow.current_step == "FACT_CHECK" %}
+Sprawdź draft pod kątem:
+• Błędów faktowych
+• Nieaktualnych danych
+• Halucynacji
+Popraw i oddaj FINALNĄ wersję.
+
+Na końcu napisz: "FACT-CHECK ZAKOŃCZONY – ZADANIE WYKONANE"
+
+{% elif state.workflow.current_step == "FINISH" %}
+ZADANIE WYKONANE.
+Podziękuj użytkownikowi i zakończ.
+{% endif %}
